@@ -11,6 +11,7 @@ class GildedRose {
     private static final int FIRST_CONCERT_THRESHOLD = 11;
     private static final int SECOND_CONCERT_THRESHOLD = 6;
     private static final int MIN_SELLIN = 0;
+    private static final String CONJURED = "Conjured Mana Cake";
 
     Item[] items;
 
@@ -52,6 +53,18 @@ class GildedRose {
         return item.sellIn < MIN_SELLIN;
     }
 
+    private boolean isConjured (Item item) {
+        return item.name.equals(CONJURED);
+    }
+
+    private void decreaseQuality(Item item) {
+    if (isConjured(item)) {
+        item.quality = Math.max(MIN_QUALITY, item.quality - 2);
+    } else {
+        item.quality = item.quality - 1;
+    }
+}
+
     public void updateQuality() {
         for (int i = 0; i < items.length; i++) {
             
@@ -61,7 +74,7 @@ class GildedRose {
                     && !isBackstage(item)) {
                 if (isQualityGreaterThanZero(item)) {
                     if (!isSulfuras(item)) {
-                        item.quality = item.quality - 1;
+                        decreaseQuality(item);;
                     }
                 }
             } else {
@@ -93,7 +106,7 @@ class GildedRose {
                     if (!isBackstage(item)) {
                         if (isQualityGreaterThanZero(item)) {
                             if (!isSulfuras(item)) {
-                                item.quality = item.quality - 1;
+                                decreaseQuality(item);;
                             }
                         }
                     } else {
