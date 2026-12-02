@@ -1,59 +1,107 @@
 package com.gildedrose;
 
 class GildedRose {
+
+    // Constantes fijas locales
+    private static final String AGED_BRIE = "Aged Brie";
+    private static final String BACKSTAGE_PASSES ="Backstage passes to a TAFKAL80ETC concert";
+    private static final String SULFURAS ="Sulfuras, Hand of Ragnaros";
+    private static final int MAX_QUALITY = 50;
+    private static final int MIN_QUALITY = 0;
+    private static final int FIRST_CONCERT_THRESHOLD = 11;
+    private static final int SECOND_CONCERT_THRESHOLD = 6;
+    private static final int MIN_SELLIN = 0;
+
     Item[] items;
 
     public GildedRose(Item[] items) {
         this.items = items;
     }
 
+    // Funciones mas refactor
+    private boolean isQualityMax (Item item) {
+        return item.quality < MAX_QUALITY;
+    }
+
+    private boolean isQualityGreaterThanZero (Item item) {
+        return item.quality > MIN_QUALITY;
+    }
+
+    private boolean isSellInFirstConcertThreshold (Item item) {
+        return item.sellIn < FIRST_CONCERT_THRESHOLD;
+    }
+
+    private boolean isSellInSecondConcertThreshold (Item item) {
+        return item.sellIn < SECOND_CONCERT_THRESHOLD;
+    }
+
+    private boolean isAgedBrie (Item item) {
+        return item.name.equals(AGED_BRIE);
+    }
+
+    private boolean isSulfuras (Item item) {
+        return item.name.equals(SULFURAS
+        );
+    }
+
+    private boolean isBackstage (Item item) {
+        return item.name.equals(BACKSTAGE_PASSES);
+    }
+
+    private boolean isSellInLessThanZero (Item item) {
+        return item.sellIn < MIN_SELLIN;
+    }
+
     public void updateQuality() {
         for (int i = 0; i < items.length; i++) {
-            if (!items[i].name.equals("Aged Brie")
-                    && !items[i].name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-                if (items[i].quality > 0) {
-                    if (!items[i].name.equals("Sulfuras, Hand of Ragnaros")) {
-                        items[i].quality = items[i].quality - 1;
+            
+            Item item = items[i]; // Optimizar recorrido todo el rato
+
+            if (!isAgedBrie(item)
+                    && !isBackstage(item)) {
+                if (isQualityGreaterThanZero(item)) {
+                    if (!isSulfuras(item)) {
+                        item.quality = item.quality - 1;
                     }
                 }
             } else {
-                if (items[i].quality < 50) {
-                    items[i].quality = items[i].quality + 1;
+                if (isQualityMax(item)) {
+                    item.quality = item.quality + 1;
 
-                    if (items[i].name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-                        if (items[i].sellIn < 11) {
-                            if (items[i].quality < 50) {
-                                items[i].quality = items[i].quality + 1;
+                    if (isBackstage(item)) {
+                        if (isSellInFirstConcertThreshold(item)) {
+                            if (isQualityMax(item)) {
+                                item.quality = item.quality + 1;
                             }
                         }
 
-                        if (items[i].sellIn < 6) {
-                            if (items[i].quality < 50) {
-                                items[i].quality = items[i].quality + 1;
+                        if (isSellInSecondConcertThreshold(item)) {
+                            if (isQualityMax(item)) {
+                                item.quality = item.quality + 1;
                             }
                         }
                     }
                 }
             }
 
-            if (!items[i].name.equals("Sulfuras, Hand of Ragnaros")) {
-                items[i].sellIn = items[i].sellIn - 1;
+            if (!isSulfuras(item)) {
+                item.sellIn = item.sellIn - 1;
             }
 
-            if (items[i].sellIn < 0) {
-                if (!items[i].name.equals("Aged Brie")) {
-                    if (!items[i].name.equals("Backstage passes to a TAFKAL80ETC concert")) {
-                        if (items[i].quality > 0) {
-                            if (!items[i].name.equals("Sulfuras, Hand of Ragnaros")) {
-                                items[i].quality = items[i].quality - 1;
+            if (isSellInLessThanZero(item)) {
+                if (!isAgedBrie(item)) {
+                    if (!isBackstage(item)) {
+                        if (isQualityGreaterThanZero(item)) {
+                            if (!isSulfuras(item)) {
+                                item.quality = item.quality - 1;
                             }
                         }
                     } else {
-                        items[i].quality = items[i].quality - items[i].quality;
+                        item.quality = item.quality - item.quality;
                     }
                 } else {
-                    if (items[i].quality < 50) {
-                        items[i].quality = items[i].quality + 1;
+                    if (isQualityMax(item)) {
+                        item.quality = item.quality + 1;
                     }
                 }
             }
