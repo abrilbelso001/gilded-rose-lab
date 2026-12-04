@@ -3,7 +3,7 @@ package com.gildedrose;
 import static com.gildedrose.GildedRoseTest.afterOneDay;
 import static com.gildedrose.GildedRoseTest.assertItem;
 
-import org.junit.jupiter.api.Disabled;
+//import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 // @Disabled("Delete this line when you start adding Conjured items")

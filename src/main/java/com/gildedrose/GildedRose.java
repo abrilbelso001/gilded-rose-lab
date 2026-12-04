@@ -1,5 +1,6 @@
 package com.gildedrose;
 
+
 class GildedRose {
 
     // Constantes fijas locales
@@ -20,11 +21,11 @@ class GildedRose {
     }
 
     // Funciones mas refactor
-    private boolean isQualityMax (Item item) {
+    private boolean CanIncreaseQuality (Item item) {
         return item.quality < MAX_QUALITY;
     }
 
-    private boolean isQualityGreaterThanZero (Item item) {
+    private boolean hasPositiveQuality (Item item) {
         return item.quality > MIN_QUALITY;
     }
 
@@ -72,24 +73,24 @@ class GildedRose {
 
             if (!isAgedBrie(item)
                     && !isBackstage(item)) {
-                if (isQualityGreaterThanZero(item)) {
+                if (hasPositiveQuality(item)) {
                     if (!isSulfuras(item)) {
                         decreaseQuality(item);;
                     }
                 }
             } else {
-                if (isQualityMax(item)) {
+                if (CanIncreaseQuality(item)) {
                     item.quality = item.quality + 1;
 
                     if (isBackstage(item)) {
                         if (isSellInFirstConcertThreshold(item)) {
-                            if (isQualityMax(item)) {
+                            if (CanIncreaseQuality(item)) {
                                 item.quality = item.quality + 1;
                             }
                         }
 
                         if (isSellInSecondConcertThreshold(item)) {
-                            if (isQualityMax(item)) {
+                            if (CanIncreaseQuality(item)) {
                                 item.quality = item.quality + 1;
                             }
                         }
@@ -104,7 +105,7 @@ class GildedRose {
             if (isSellInLessThanZero(item)) {
                 if (!isAgedBrie(item)) {
                     if (!isBackstage(item)) {
-                        if (isQualityGreaterThanZero(item)) {
+                        if (hasPositiveQuality(item)) {
                             if (!isSulfuras(item)) {
                                 decreaseQuality(item);;
                             }
@@ -113,7 +114,7 @@ class GildedRose {
                         item.quality = item.quality - item.quality;
                     }
                 } else {
-                    if (isQualityMax(item)) {
+                    if (CanIncreaseQuality(item)) {
                         item.quality = item.quality + 1;
                     }
                 }
